@@ -1,5 +1,9 @@
 # React + Vite
 
+The production build prerenders the portfolio into `dist/index.html` for faster
+initial display and search engine indexing. Run `npm run build` to generate the
+static site, then deploy the contents of `dist/`.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

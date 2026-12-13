@@ -14,7 +14,7 @@ const certifications = [
   },
   {
     title: "MERN Stack Development",
-    issuer: "Training Institute",
+    issuer: "People N Tech",
     year: "2026",
     description: "Professional MERN Stack development training covering MongoDB, Express.js, React and Node.js.",
     image: meCertificate,

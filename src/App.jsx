@@ -1,4 +1,4 @@
-import { useLayoutEffect } from "react";
+import { useEffect, useState } from "react";
 import Navbar from "./Componet/Navbar";
 import Hero from "./Componet/Hero";
 import About from "./Componet/About";
@@ -13,6 +13,9 @@ import profileImage from "./img/me.jpeg";
 import Education from "./Componet/Education";
 import Exploring from "./Componet/Exporling";
 import Certificates from "./Componet/Certificates";
+import Footer from "./Componet/Footer";
+import FindMe from "./Componet/FindMe";
+import ResumeDownloads from "./Componet/ResumeDownloads";
 
 const portfolio = {
   name: "Sujoy Karmaker Santo",
@@ -24,7 +27,10 @@ const portfolio = {
 };
 
 const App = () => {
-  useLayoutEffect(() => {
+  const [isLoading, setIsLoading] = useState(true);
+  const [isLeaving, setIsLeaving] = useState(false);
+
+  useEffect(() => {
     if (window.location.hash) {
       window.history.replaceState(
         window.history.state,
@@ -34,10 +40,34 @@ const App = () => {
     }
 
     window.scrollTo(0, 0);
+
+    const leaveTimer = window.setTimeout(() => setIsLeaving(true), 850);
+    const removeTimer = window.setTimeout(() => setIsLoading(false), 1200);
+
+    return () => {
+      window.clearTimeout(leaveTimer);
+      window.clearTimeout(removeTimer);
+    };
   }, []);
 
   return (
     <>
+      {isLoading && (
+        <div
+          className={`page-loader${isLeaving ? " page-loader--leaving" : ""}`}
+          role="status"
+          aria-label="Loading portfolio"
+        >
+          <div className="loader-content">
+            <img className="loader-mark" src={portfolio.image} alt="" />
+            <p className="loader-name">{portfolio.name}</p>
+            <p className="loader-caption">Full Stack Developer</p>
+            <div className="loader-track" aria-hidden="true">
+              <span />
+            </div>
+          </div>
+        </div>
+      )}
       <Navbar />
 
       <main>
@@ -54,8 +84,11 @@ const App = () => {
         <Work />
 
         <Exploring/>
+        <FindMe />
+        <ResumeDownloads />
         <Contact />
       </main>
+      <Footer />
     </>
   );
 };

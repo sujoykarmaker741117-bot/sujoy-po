@@ -17,6 +17,25 @@ const Navbar = () => {
     },
     { name: "Work", icon: "▱", link: "#work" },
     { name: "Currently Exploring", icon: "▤", link: "#exploring" },
+    {
+      name: "Media & Links",
+      icon: "↗",
+      children: [
+       
+        {
+          name: "Find Me Online",
+          description: "GitHub, LinkedIn, WhatsApp & Email",
+          icon: "◎",
+          link: "#find-me",
+        },
+        {
+          name: "Resume & CV",
+          description: "Download my resume and CV",
+          icon: "✉",
+          link: "#resume-downloads",
+        },
+      ],
+    },
     { name: "Contact Us", icon: "✉", link: "#contact" },
   ];
 
@@ -55,10 +74,17 @@ const Navbar = () => {
                   {item.name}
                   <span className="nav-chevron">⌄</span>
                 </summary>
-                <div className="nav-submenu">
+                <div
+                  className={`nav-submenu${item.name === "Media & Links" ? " nav-submenu--media" : ""}`}
+                >
                   {item.children.map((child) => (
                     <a
                       href={child.link}
+                      className={
+                        child.description
+                          ? "nav-submenu-item"
+                          : "nav-submenu-link"
+                      }
                       key={child.name}
                       onClick={(event) => {
                         const dropdown = event.currentTarget.closest("details");
@@ -66,7 +92,19 @@ const Navbar = () => {
                         closeMenu();
                       }}
                     >
-                      {child.name}
+                      {child.description ? (
+                        <>
+                          <span className="nav-submenu-icon" aria-hidden="true">
+                            {child.icon}
+                          </span>
+                          <span className="nav-submenu-copy">
+                            <strong>{child.name}</strong>
+                            <small>{child.description}</small>
+                          </span>
+                        </>
+                      ) : (
+                        child.name
+                      )}
                     </a>
                   ))}
                 </div>
