@@ -1,5 +1,3 @@
-import profileImage from "../img/me.jpeg";
-
 const Footer = () => (
   <footer className="site-footer">
     <a className="footer-to-top" href="#home" aria-label="Back to top">
@@ -9,7 +7,7 @@ const Footer = () => (
       <div className="footer-top">
         <section className="footer-profile" aria-label="About me">
           <div className="footer-identity">
-            <img src={profileImage} alt="Sujoy Karmaker Santo" />
+            <img src="/profile.jpeg" alt="Sujoy Karmaker Santo" />
             <a className="footer-brand" href="#home">
               Sujoy Karmaker Santo
             </a>

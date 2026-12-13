@@ -451,6 +451,7 @@ body {
 /* IMAGE */
 
 .hero-image {
+  display: block;
   position: relative;
 
   width: 100%;

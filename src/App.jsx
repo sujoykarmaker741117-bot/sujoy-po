@@ -9,7 +9,6 @@ import Service from "./Componet/Service";
 
 
 import "./index.css";
-import profileImage from "./img/me.jpeg";
 import Education from "./Componet/Education";
 import Exploring from "./Componet/Exporling";
 import Certificates from "./Componet/Certificates";
@@ -20,7 +19,7 @@ import ResumeDownloads from "./Componet/ResumeDownloads";
 const portfolio = {
   name: "Sujoy Karmaker Santo",
   role: "Frontend Developer",
-  image: profileImage,
+  image: "/profile.jpeg",
 
   description:
     "Welcome to my portfolio! I'm a passionate frontend developer with an interest in modern web development. I specialize in building responsive, creative and user-friendly web applications.",
