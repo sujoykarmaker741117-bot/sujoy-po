@@ -14,8 +14,25 @@ const exploringData = [
     icon: "⌘",
     title: "MERN Stack",
     description:
-      "Learning full-stack development with MongoDB, Express.js, React and Node.js.",
-    topics: ["Node.js", "Express.js", "MongoDB"],
+      "Learning full-stack app development with MongoDB, Express.js, React and Node.js, including APIs, authentication and deployment.",
+    topics: [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "React",
+      "React Hooks",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Mongoose",
+      "REST APIs",
+      "CRUD",
+      "Authentication",
+      "Git & GitHub",
+      "npm",
+      "Responsive Design",
+      "Deployment",
+    ],
   },
   {
     icon: "✦",
@@ -42,7 +59,7 @@ const Exploring = () => {
 
           <p>
             Technologies and skills I'm currently learning
-            to grow as a Full Stack Developer.
+            as a MERN Full Stack Developer.
           </p>
         </div>
 
@@ -60,8 +77,10 @@ const Exploring = () => {
               </p>
 
               <div className="exploring-tags">
-                {item.topics.map((topic, i) => (
-                  <span key={i}>{topic}</span>
+                {item.topics.map((topic, index) => (
+                  <span key={topic} style={{ "--tag-index": index }}>
+                    {topic}
+                  </span>
                 ))}
               </div>
             </div>

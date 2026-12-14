@@ -21,21 +21,21 @@ const About = ({ portfolio }) => {
 
           <div className="about-text">
             <h3>
-              Hello! I'm <span>{portfolio.Dev}</span>
+              Hello! I'm <span>{portfolio.name}</span>
             </h3>
 
             <p>
-              I'm a passionate frontend developer interested in
-              building modern, responsive and user-friendly
-              websites. I enjoy turning ideas into digital
-              experiences using web technologies.
+              I'm a MERN full stack developer building modern,
+              responsive and user-friendly web applications. I
+              enjoy turning ideas into digital experiences using
+              MongoDB, Express.js, React and Node.js.
             </p>
 
             <p>
-              I work with HTML, CSS, JavaScript and React.
-              I'm continuously learning new technologies,
-              improving my coding skills and building projects
-              to gain practical experience.
+              I work across frontend and backend development,
+              building complete web applications with the MERN
+              stack. I'm continuously improving my skills through
+              hands-on projects.
             </p>
 
             <p>

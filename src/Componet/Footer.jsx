@@ -12,7 +12,7 @@ const Footer = () => (
               Sujoy Karmaker Santo
             </a>
           </div>
-          <p className="footer-meta">Full Stack developer · Bangladesh</p>
+          <p className="footer-meta">MERN Full Stack Developer · Bangladesh</p>
           <p className="footer-description">
              build reliable web applications, clean backend architectures, and practical AI tools. Focused on writing maintainable code, sound database design, and shipping software that works.
           </p>

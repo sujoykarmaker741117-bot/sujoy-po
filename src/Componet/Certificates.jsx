@@ -15,8 +15,9 @@ const certifications = [
   {
     title: "MERN Stack Development",
     issuer: "People N Tech",
-    year: "2026",
-    description: "Professional MERN Stack development training covering MongoDB, Express.js, React and Node.js.",
+    status: "In Progress",
+    expectedCompletion: "31 December 2026",
+    description: "Currently completing MERN Stack development training covering MongoDB, Express.js, React and Node.js.",
     image: meCertificate,
     skills: ["MongoDB", "Express.js", "React", "Node.js"],
     verification: "#",
@@ -51,7 +52,11 @@ const Certificates = () => {
               </div>
               <h3>{certification.title}</h3>
               <p className="cert-issuer">{certification.issuer}</p>
-              <span className="cert-year">Completed: {certification.year}</span>
+              <span className="cert-year">
+                {certification.status
+                  ? `${certification.status} · Expected completion: ${certification.expectedCompletion}`
+                  : `Completed: ${certification.year}`}
+              </span>
               <p className="cert-description">{certification.description}</p>
               <div className="certificate-skills">
                 {certification.skills.map((skill) => (

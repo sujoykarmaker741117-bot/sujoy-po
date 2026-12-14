@@ -11,8 +11,18 @@ const Navbar = () => {
       name: "Education and Studies",
       icon: "▤",
       children: [
-        { name: "Education", link: "#education" },
-        { name: "Certificates", link: "#certificates" },
+        {
+          name: "Education",
+          description: "Academic background and qualifications",
+          icon: "▤",
+          link: "#education",
+        },
+        {
+          name: "Certificates",
+          description: "Training certificates and achievements",
+          icon: "✧",
+          link: "#certificates",
+        },
       ],
     },
     { name: "Work", icon: "▱", link: "#work" },
@@ -75,7 +85,7 @@ const Navbar = () => {
                   <span className="nav-chevron">⌄</span>
                 </summary>
                 <div
-                  className={`nav-submenu${item.name === "Media & Links" ? " nav-submenu--media" : ""}`}
+                  className={`nav-submenu${item.name === "Media & Links" ? " nav-submenu--media" : item.name === "Education and Studies" ? " nav-submenu--cards" : ""}`}
                 >
                   {item.children.map((child) => (
                     <a

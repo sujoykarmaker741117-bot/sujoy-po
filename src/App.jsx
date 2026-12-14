@@ -15,14 +15,15 @@ import Certificates from "./Componet/Certificates";
 import Footer from "./Componet/Footer";
 import FindMe from "./Componet/FindMe";
 import ResumeDownloads from "./Componet/ResumeDownloads";
+import LetsTalk from "./Componet/LetsTalk";
 
 const portfolio = {
   name: "Sujoy Karmaker Santo",
-  role: "Frontend Developer",
+  role: "MERN Full Stack Developer",
   image: "/profile.jpeg",
 
   description:
-    "Welcome to my portfolio! I'm a passionate frontend developer with an interest in modern web development. I specialize in building responsive, creative and user-friendly web applications.",
+    "Welcome to my portfolio! I'm a MERN full stack developer building responsive, creative and user-friendly web applications.",
 };
 
 const App = () => {
@@ -60,7 +61,7 @@ const App = () => {
           <div className="loader-content">
             <img className="loader-mark" src={portfolio.image} alt="" />
             <p className="loader-name">{portfolio.name}</p>
-            <p className="loader-caption">Full Stack Developer</p>
+            <p className="loader-caption">{portfolio.role}</p>
             <div className="loader-track" aria-hidden="true">
               <span />
             </div>
@@ -88,6 +89,7 @@ const App = () => {
         <Contact />
       </main>
       <Footer />
+      <LetsTalk />
     </>
   );
 };
