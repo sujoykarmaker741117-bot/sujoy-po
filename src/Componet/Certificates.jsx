@@ -1,5 +1,4 @@
 import bracCertificate from "../img/WhatsApp Image 2026-11-22 at 6.21.48 PM.jpeg";
-import meCertificate from "../img/code.png";
 
 const certifications = [
 
@@ -18,7 +17,7 @@ const certifications = [
     status: "In Progress",
     expectedCompletion: "31 December 2026",
     description: "Currently completing MERN Stack development training covering MongoDB, Express.js, React and Node.js.",
-    image: meCertificate,
+    image: null,
     skills: ["MongoDB", "Express.js", "React", "Node.js"],
     verification: "#",
   },
@@ -45,8 +44,20 @@ const Certificates = () => {
                     className="certificate-image"
                   />
                 ) : (
-                  <div className="certificate-placeholder" aria-label="Certificate image">
-                    <span>Certificate</span>
+                  <div
+                    className="certificate-placeholder"
+                    role="img"
+                    aria-label={
+                      certification.status
+                        ? "Certificate pending until course completion"
+                        : "Certificate image unavailable"
+                    }
+                  >
+                    <span>
+                      {certification.status
+                        ? "Certificate pending"
+                        : "Certificate image unavailable"}
+                    </span>
                   </div>
                 )}
               </div>

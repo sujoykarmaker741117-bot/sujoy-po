@@ -1,6 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises'
 import { createElement } from 'react'
 import { renderToString } from 'react-dom/server'
+import react from '@vitejs/plugin-react'
 import { createServer } from 'vite'
 
 const outputDirectory = new URL('../dist/', import.meta.url)
@@ -8,7 +9,9 @@ const htmlPath = new URL('index.html', outputDirectory)
 const manifestPath = new URL('.vite/manifest.json', outputDirectory)
 
 const vite = await createServer({
+  configFile: false,
   appType: 'custom',
+  plugins: [react()],
   server: {
     middlewareMode: true,
   },
@@ -16,7 +19,7 @@ const vite = await createServer({
 
 try {
   const { default: App } = await vite.ssrLoadModule('/src/App.jsx')
-  const renderedApp = renderToString(createElement(App))
+  let renderedApp = renderToString(createElement(App))
   const manifest = JSON.parse(await readFile(manifestPath, 'utf8'))
   let html = await readFile(htmlPath, 'utf8')
 
@@ -26,8 +29,8 @@ try {
     const developmentUrl = `/${asset.src}`
     const encodedDevelopmentUrl = encodeURI(developmentUrl)
     const productionUrl = `/${asset.file}`
-    html = html.replaceAll(developmentUrl, productionUrl)
-    html = html.replaceAll(encodedDevelopmentUrl, productionUrl)
+    renderedApp = renderedApp.replaceAll(developmentUrl, productionUrl)
+    renderedApp = renderedApp.replaceAll(encodedDevelopmentUrl, productionUrl)
   }
 
   const root = '<div id="root"></div>'

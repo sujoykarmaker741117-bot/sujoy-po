@@ -22,12 +22,12 @@ const exploringData = [
       "React",
       "React Hooks",
       "Node.js",
-      "Express.js",
+      
       "MongoDB",
-      "Mongoose",
-      "REST APIs",
-      "CRUD",
-      "Authentication",
+     
+      
+     
+      
       "Git & GitHub",
       "npm",
       "Responsive Design",
